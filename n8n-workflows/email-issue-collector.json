@@ -28,7 +28,7 @@
       "typeVersion": 4.4,
       "position": [-2368, -176],
       "id": "26148ff9-3519-495a-a157-9a82502283f9",
-      "name": "IF: Limit Reached?",
+      "name": "Firestore: Get Daily Limit",
       "credentials": {
         "googleApi": {
           "id": "qeGbKVHteKp2W2sr",
@@ -66,7 +66,7 @@
       "typeVersion": 2.3,
       "position": [-2144, -176],
       "id": "ff12aba7-8363-45dd-aced-f9db8a9e67ad",
-      "name": "IF: Daily limit reached?"
+      "name": "Is: Daily Limit Reached?"
     },
     {
       "parameters": {
@@ -78,7 +78,7 @@
         "messages": {
           "values": [
             {
-              "content": "=You are a project management assistant. \nExtract task information from this support email and return ONLY valid JSON.\n\nEmail content: {{ $('Email Trigger (IMAP)').first().json.textPlain || $('Email Trigger (IMAP)').first().json.textHtml }}\nSubject: {{ $('Email Trigger (IMAP)').first().json.metadata['thread-topic'] }}\nSender: {{ $('Email Trigger (IMAP)').first().json.metadata['return-path'] }}\n\nReturn this exact JSON structure:\n{\n  \"title\": \"short task title (max 60 chars)\",\n  \"description\": \"detailed description of the request\",\n  \"prio\": \"urgent OR medium OR low\",\n  \"dueDate\": \"YYYY-MM-DD (7 days from today if not specified)\",\n  \"category\": \"Technical Task OR User Story\",\n  \"subtasks\": [\"subtask item 1\", \"subtask item 2\"],\n  \"createdBy\": \"sender email address\"\n}\n\nFor subtasks: if the email mentions specific steps, items or tasks to complete, list each as a string in the subtasks array. If none are mentioned, use an empty array [].\n"
+              "content": "=You are a project management assistant. \nExtract task information from this support email and return ONLY valid JSON.\n\nEmail content: {{ $('Email Trigger (IMAP)').first().json.textPlain || $('Email Trigger (IMAP)').first().json.textHtml }}\nSubject: {{ $('Email Trigger (IMAP)').first().json.metadata['thread-topic'] }}\nSender: {{ $('Email Trigger (IMAP)').first().json.metadata['return-path'] }}\n\nReturn this exact JSON structure:\n{\n  \"title\": \"short task title (max 60 chars)\",\n  \"description\": \"detailed description of the request\",\n  \"prio\": \"urgent OR medium OR low\",\n  \"dueDate\": \"YYYY-MM-DD (7 days from today if not specified)\",\n  \"category\": \"Technical Task OR User Story\",\n  \"subtasks\": [\"subtask item 1\", \"subtask item 2\"],\n  \"createdBy\": \"sender email address\"\n}\n\nFor subtasks: only add subtasks if the request clearly describes multiple distinct steps or actions. For simple or small requests, return an empty array []. When in doubt, return [].\n"
             }
           ]
         },
@@ -305,25 +305,25 @@
       "main": [
         [
           {
-            "node": "IF: Limit Reached?",
+            "node": "Firestore: Get Daily Limit",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "IF: Limit Reached?": {
+    "Firestore: Get Daily Limit": {
       "main": [
         [
           {
-            "node": "IF: Daily limit reached?",
+            "node": "Is: Daily Limit Reached?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "IF: Daily limit reached?": {
+    "Is: Daily Limit Reached?": {
       "main": [
         [
           {
