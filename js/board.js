@@ -23,7 +23,8 @@ async function initBoard() {
  */
 async function loadTasks() {
     return new Promise((resolve) => {
-        firebase.auth().onAuthStateChanged(async (user) => {
+        const unsubscribe = firebase.auth().onAuthStateChanged(async (user) => {
+            unsubscribe();
             if (user) {
                 const [userSnap, triageSnap] = await Promise.all([
                     db.collection('users').doc(user.uid).collection('tasks').get(),
@@ -43,15 +44,11 @@ async function loadTasks() {
 
 
 /**
- * Loads the HTML template for the add task form.
+ * Loads the HTML template for the add task form from the inline <template> element.
  */
 async function loadTaskFormTemplate() {
-    try {
-        let resp = await fetch('assets/templates/add-task-form.html');
-        if (resp.ok) taskFormTemplate = await resp.text();
-    } catch (e) {
-        console.error('Failed to load task form template:', e);
-    }
+    const tpl = document.getElementById('addTaskFormTemplate');
+    if (tpl) taskFormTemplate = tpl.innerHTML;
 }
 
 

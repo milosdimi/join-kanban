@@ -7,10 +7,7 @@
       },
       "type": "n8n-nodes-base.emailReadImap",
       "typeVersion": 2.1,
-      "position": [
-        -2608,
-        -176
-      ],
+      "position": [-2608, -176],
       "id": "317d687f-cd06-4083-9bfc-99386b2dfab3",
       "name": "Email Trigger (IMAP)",
       "credentials": {
@@ -29,10 +26,7 @@
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
-      "position": [
-        -2368,
-        -176
-      ],
+      "position": [-2368, -176],
       "id": "26148ff9-3519-495a-a157-9a82502283f9",
       "name": "IF: Limit Reached?",
       "credentials": {
@@ -70,10 +64,7 @@
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
-      "position": [
-        -2144,
-        -176
-      ],
+      "position": [-2144, -176],
       "id": "ff12aba7-8363-45dd-aced-f9db8a9e67ad",
       "name": "IF: Daily limit reached?"
     },
@@ -95,10 +86,7 @@
       },
       "type": "@n8n/n8n-nodes-langchain.anthropic",
       "typeVersion": 1,
-      "position": [
-        -1888,
-        -160
-      ],
+      "position": [-1888, -160],
       "id": "b4bc1923-b25e-4955-80db-96e8a44ce668",
       "name": "Message a model",
       "credentials": {
@@ -114,10 +102,7 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [
-        -1536,
-        -160
-      ],
+      "position": [-1536, -160],
       "id": "de70f45b-2125-49c6-bf32-daaa6ca9acee",
       "name": "Extract Fields"
     },
@@ -148,10 +133,7 @@
       },
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
-      "position": [
-        -1328,
-        -160
-      ],
+      "position": [-1328, -160],
       "id": "d1a0b55f-72a2-4172-b95f-78f812593b05",
       "name": "IF: Valid email content?"
     },
@@ -168,10 +150,7 @@
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
-      "position": [
-        -1104,
-        -144
-      ],
+      "position": [-1104, -144],
       "id": "0ac363a8-4a73-4dd1-b5f4-c7f3ccd084ca",
       "name": "Firestore: Create Task",
       "credentials": {
@@ -191,10 +170,7 @@
       },
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
-      "position": [
-        -880,
-        -144
-      ],
+      "position": [-880, -144],
       "id": "99a8f0c3-5dbc-468d-9e32-d406030e73b0",
       "name": "Email: Confirmation to Sender",
       "webhookId": "1318b4a6-5602-4fcd-857c-61793c562102",
@@ -214,10 +190,7 @@
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
-      "position": [
-        -672,
-        -144
-      ],
+      "position": [-672, -144],
       "id": "5b8ba3ba-98db-4f97-8193-f95c15e30c39",
       "name": "Firestore: Get Counter",
       "retryOnFail": false,
@@ -235,10 +208,7 @@
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [
-        -464,
-        -144
-      ],
+      "position": [-464, -144],
       "id": "bb162448-7668-46f4-81c1-569963155153",
       "name": "Code: Calculate Counter"
     },
@@ -255,10 +225,7 @@
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
-      "position": [
-        -256,
-        -144
-      ],
+      "position": [-256, -144],
       "id": "7a4949c2-5be8-4435-9f49-123244c40360",
       "name": "Firestore: Update Counter",
       "credentials": {
@@ -278,10 +245,7 @@
       },
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
-      "position": [
-        -1136,
-        -368
-      ],
+      "position": [-1136, -368],
       "id": "3d19913c-6f7b-4149-9b1c-d0fcc6ab6ea5",
       "name": "Send Error Email",
       "webhookId": "bd00dae8-62d1-499b-a364-c47f197cfb1a",
@@ -302,10 +266,7 @@
       },
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
-      "position": [
-        -1632,
-        -352
-      ],
+      "position": [-1632, -352],
       "id": "0882c87f-cb83-420e-a7c5-f7472dcc9f5e",
       "name": "Email: Forward to Team",
       "webhookId": "5f6f83e8-082a-4ef1-a2d2-b1531453191e",
@@ -326,10 +287,7 @@
       },
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
-      "position": [
-        -1840,
-        -352
-      ],
+      "position": [-1840, -352],
       "id": "6c3dad6f-d0a2-4abe-b7ed-89192e5fb1a4",
       "name": "Email: Limit Reply to Sender",
       "webhookId": "46fbbcdf-bb4e-4b4d-80a8-c6080d1297e8",

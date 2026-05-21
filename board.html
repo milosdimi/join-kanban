@@ -90,7 +90,20 @@
 
         <!-- Main Content Area -->
         <div class="main-area">
-            <header class="header" w3-include-html="assets/templates/header.html"></header>
+            <header class="header">
+                <img src="assets/img/join_logo_login.png" alt="Join Logo" class="mobile-logo">
+                <span class="header-title">Kanban Project Management Tool</span>
+                <div class="header-right">
+                    <a href="help.html" class="help-icon">?</a>
+                    <div class="profile-icon" onclick="toggleDropdown()">G</div>
+                    <div id="profileDropdown" class="profile-dropdown d-none">
+                        <a href="help.html">Help</a>
+                        <a href="legal-notice.html">Legal Notice</a>
+                        <a href="privacy-policy.html">Privacy Policy</a>
+                        <a href="#" onclick="logOut()">Log out</a>
+                    </div>
+                </div>
+            </header>
 
             <main class="content">
                 <div class="board-header">
@@ -181,21 +194,92 @@
         Task added to board <img src="assets/img/board-icon.svg" alt="">
     </div>
 
-    <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
-    <script src="js/firebase-init.js"></script>
+    <template id="addTaskFormTemplate">
+        <div class="form-layout">
+            <div class="form-column">
+                <div class="input-group">
+                    <label for="title">Title<span class="required">*</span></label>
+                    <input type="text" id="title" placeholder="Enter a title" required>
+                </div>
+                <div class="input-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" placeholder="Enter a Description"></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="dueDate">Due date<span class="required">*</span></label>
+                    <input type="date" id="dueDate" required>
+                </div>
+            </div>
+            <div class="divider-vertical"></div>
+            <div class="form-column">
+                <div class="input-group">
+                    <label>Prio</label>
+                    <div class="prio-buttons">
+                        <button type="button" class="prio-btn urgent" id="prioUrgent" onclick="setPrio('urgent')">Urgent <img src="assets/img/urgent_icon.png" alt=""></button>
+                        <button type="button" class="prio-btn medium active" id="prioMedium" onclick="setPrio('medium')">Medium <img src="assets/img/medium_icon.png" alt=""></button>
+                        <button type="button" class="prio-btn low" id="prioLow" onclick="setPrio('low')">Low <img src="assets/img/low_icon.png" alt=""></button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Assigned to</label>
+                    <div id="dropdownAssigned" class="dropdown-container" onclick="toggleContactsDropdown(event)">
+                        <div class="dropdown-select">
+                            <span id="dropdownSelectText">Select contacts to assign</span>
+                            <img src="assets/img/arrow_left_icon.png" alt="▼" class="dropdown-arrow">
+                        </div>
+                        <div id="dropdownOptions" class="dropdown-options d-none" onclick="event.stopPropagation()"></div>
+                    </div>
+                    <div id="selectedContactsContainer" class="selected-contacts-badges"></div>
+                </div>
+                <div class="input-group">
+                    <label for="category">Category<span class="required">*</span></label>
+                    <div class="select-wrapper">
+                        <select id="category" required>
+                            <option value="" disabled selected>Select task category</option>
+                            <option value="Technical Task">Technical Task</option>
+                            <option value="User Story">User Story</option>
+                        </select>
+                        <img src="assets/img/arrow_left_icon.png" alt="▼" class="select-arrow">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="subtask">Subtasks</label>
+                    <div class="subtask-input-wrapper">
+                        <input type="text" id="subtask" placeholder="Add new subtask" onkeydown="if(event.key === 'Enter'){addSubtask(); return false;}">
+                        <div class="subtask-icons" onmousedown="event.preventDefault()">
+                            <img src="assets/img/cancel_icon.svg" alt="Clear" class="subtask-icon-cancel" onclick="clearSubtaskInput()">
+                            <div class="subtask-separator"></div>
+                            <img src="assets/img/check_dark_icon.svg" alt="Add" class="subtask-icon-check-btn" onclick="addSubtask()">
+                        </div>
+                    </div>
+                    <ul id="subtaskList" class="subtask-list"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="form-footer">
+            <span class="required-info"><span class="required">*</span>This field is required</span>
+            <div class="form-actions">
+                <button type="button" class="btn-clear" onclick="clearTask()">Clear <img src="assets/img/cancel_icon.svg" alt=""></button>
+                <button type="submit" class="btn-primary btn-create">Create Task <img src="assets/img/check_icon.png" alt=""></button>
+            </div>
+        </div>
+    </template>
 
-    <script src="js/dummy-data.js"></script>
-    <script src="js/script.js"></script>
-    <script src="js/script-ui.js"></script>
-    <script src="js/templates.js"></script>
-    <script src="js/board-templates.js"></script>
-    <script src="js/board-drag.js"></script>
-    <script src="js/add-task-subtasks.js"></script>
-    <script src="js/add-task-form.js"></script>
-    <script src="js/add-task.js"></script>
-    <script src="js/board.js"></script>
+    <!-- Firebase SDK -->
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+    <script defer src="js/firebase-init.js"></script>
+
+    <script defer src="js/dummy-data.js"></script>
+    <script defer src="js/script.js"></script>
+    <script defer src="js/script-ui.js"></script>
+    <script defer src="js/templates.js"></script>
+    <script defer src="js/board-templates.js"></script>
+    <script defer src="js/board-drag.js"></script>
+    <script defer src="js/add-task-subtasks.js"></script>
+    <script defer src="js/add-task-form.js"></script>
+    <script defer src="js/add-task.js"></script>
+    <script defer src="js/board.js"></script>
 </body>
 </html>

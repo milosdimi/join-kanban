@@ -87,7 +87,20 @@
         </nav>
 
         <div class="main-area">
-            <header class="header" w3-include-html="assets/templates/header.html"></header>
+            <header class="header">
+                <img src="assets/img/join_logo_login.png" alt="Join Logo" class="mobile-logo">
+                <span class="header-title">Kanban Project Management Tool</span>
+                <div class="header-right">
+                    <a href="help.html" class="help-icon">?</a>
+                    <div class="profile-icon" onclick="toggleDropdown()">G</div>
+                    <div id="profileDropdown" class="profile-dropdown d-none">
+                        <a href="help.html">Help</a>
+                        <a href="legal-notice.html">Legal Notice</a>
+                        <a href="privacy-policy.html">Privacy Policy</a>
+                        <a href="#" onclick="logOut()">Log out</a>
+                    </div>
+                </div>
+            </header>
             <main class="content">
                 <div class="legal-wrapper">
                     <a href="#" onclick="window.history.back(); return false;" class="arrow-back-legal">
@@ -144,13 +157,13 @@
     </div>
 
     <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
-    <script src="js/firebase-init.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+    <script defer src="js/firebase-init.js"></script>
 
-    <script src="js/script.js"></script>
-    <script src="js/script-ui.js"></script>
-    <script src="js/templates.js"></script>
+    <script defer src="js/script.js"></script>
+    <script defer src="js/script-ui.js"></script>
+    <script defer src="js/templates.js"></script>
 </body>
 </html>
