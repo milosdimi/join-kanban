@@ -215,7 +215,7 @@ async function moveToStatus(taskId, newStatus) {
             console.error('Failed to update task status:', e);
         }
         if (task.creatorType === 'external' && task.createdBy) {
-            fetch('https://dimit.app.n8n.cloud/webhook/task-status-change', {
+            fetch('https://n8n.join-dimit.cc/webhook/task-status-change', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

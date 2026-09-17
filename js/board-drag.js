@@ -61,7 +61,7 @@ function moveTo(status) {
             db.collection('users').doc(user.uid).collection('tasks').doc(currentDraggedElement).update({ status: status });
         }
         if (task.creatorType === 'external' && task.createdBy) {
-            fetch('https://dimit.app.n8n.cloud/webhook/task-status-change', {
+            fetch('https://n8n.join-dimit.cc/webhook/task-status-change', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
