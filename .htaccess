@@ -1,0 +1,29 @@
+# Security settings for this subdomain (LiteSpeed/Apache on Namecheap)
+
+# No folder listings (e.g. /assets/ would otherwise show all files)
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # SSL certificate validation must never be blocked
+  RewriteRule ^\.well-known/ - [L]
+  # Hidden files/folders (.git, .env, .claude, ...) are never public -> 403
+  RewriteRule (^|/)\. - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Browser uses HTTPS only for the next year
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # Do not guess file types
+  Header always set X-Content-Type-Options "nosniff"
+  # Nobody may embed this app in a frame (clickjacking)
+  Header always set X-Frame-Options "DENY"
+  Header always set Content-Security-Policy "frame-ancestors 'none'"
+  # Other sites only see the domain as referrer, not the full URL
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Browser features this app never needs
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  # Do not show the PHP/server version
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+</IfModule>
